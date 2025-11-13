@@ -129,7 +129,7 @@
         id="report_stock_return_request_document"
         inherit_id="stock_return_request.report_stock_return_request_document"
     >
-        <xpath expr="//t[@name='move_lines']" position="after">
+        <xpath expr="//t[@name='move_ids']" position="after">
             <t
                 t-call="purchase_stock_return_request.supplier_return_request_valued_total"
                 name="purchase_return_total"
@@ -144,7 +144,7 @@
                 <t t-set="currency_id" t-value="res_company.currency_id" />
             </t>
         </xpath>
-        <xpath expr="//t[@name='move_lines']" position="inside">
+        <xpath expr="//t[@name='move_ids']" position="inside">
             <t t-set="request_obj" t-value="request" />
         </xpath>
     </template>
