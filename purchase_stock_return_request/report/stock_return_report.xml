@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-
     <template id="supplier_return_request_valued_total">
         <div class="clearfix">
             <div id="total" class="row">
@@ -14,7 +13,9 @@
                             t-value="request_obj._get_po_amount_all(move_lines, currency_id)"
                         />
                         <tr class="border-black">
-                            <td><strong>Subtotal</strong></td>
+                            <td>
+                                <strong>Subtotal</strong>
+                            </td>
                             <td class="text-right">
                                 <span
                                     t-esc="amount_all['amount_untaxed']"
@@ -32,7 +33,9 @@
                             </td>
                         </tr>
                         <tr class="border-black">
-                            <td><strong>Total</strong></td>
+                            <td>
+                                <strong>Total</strong>
+                            </td>
                             <td class="text-right">
                                 <span
                                     t-esc="amount_all['amount_total']"
@@ -72,10 +75,14 @@
         >
             <td name="td_to_refund" class="text-center">
                 <t t-if="move_line.move_id.to_refund">
-                    <span>&#9745;</span>
+                    <span>
+                        &#9745;
+                    </span>
                 </t>
                 <t t-else="">
-                    <span>&#9744;</span>
+                    <span>
+                        &#9744;
+                    </span>
                 </t>
             </td>
             <td name="td_price_unit" class="text-right">
@@ -108,11 +115,11 @@
             <td name="td_po_info">
                 <span>
                     <t
-                        t-esc="move_line.move_id.purchase_line_id.order_id.partner_ref or ''"
-                    />
+                    t-esc="move_line.move_id.purchase_line_id.order_id.partner_ref or ''"
+                />
                     [<t
-                        t-esc="move_line.move_id.purchase_line_id.order_id.name or ''"
-                    />]
+                    t-esc="move_line.move_id.purchase_line_id.order_id.name or ''"
+                />]
                 </span>
             </td>
         </xpath>
@@ -141,5 +148,4 @@
             <t t-set="request_obj" t-value="request" />
         </xpath>
     </template>
-
 </odoo>

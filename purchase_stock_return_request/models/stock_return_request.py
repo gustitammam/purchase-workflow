@@ -38,7 +38,7 @@ class StockReturnRequest(models.Model):
         action["context"] = {}
         purchases = self.mapped("purchase_order_ids")
         if len(purchases) != 1:
-            action["domain"] = "[('id', 'in', %s)]" % (purchases.ids)
+            action["domain"] = f"[('id', 'in', {purchases.ids})]"
         else:
             res = self.env.ref("purchase.purchase_order_form", False)
             action["views"] = [(res and res.id or False, "form")]
